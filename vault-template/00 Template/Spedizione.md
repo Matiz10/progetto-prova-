@@ -11,4 +11,8 @@ Stato:
 created_at:
 updated_at:
 Distanza_km:
+Puntuale:
+Ritardo_minuti:
+Arrivo_previsto:
+Arrivo_effettivo:
 ---

@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style2.css">
   </head>
   <body>
     <header class="topbar">
@@ -124,6 +124,43 @@
         </aside>
       </section>
       <section class="relations">
+        <section class="panel stats-panel">
+          <div class="panel-header">
+            <div class="panel-title-block">
+              <div class="panel-title">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-7"/>
+                </svg>
+                <h2>Statistiche operative</h2>
+              </div>
+              <p id="stats-updated" class="panel-subtitle">Statistiche non ancora caricate.</p>
+            </div>
+            <form id="stats-form" class="inline-form">
+              <input name="data" type="date" value="2026-05-27" required aria-label="Data statistiche">
+              <button type="submit" class="btn-secondary">Aggiorna statistiche</button>
+            </form>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric-tile"><span>Spedizioni oggi</span><strong id="metric-total">0</strong></div>
+            <div class="metric-tile"><span>Completate</span><strong id="metric-completed">0</strong></div>
+            <div class="metric-tile"><span>In viaggio</span><strong id="metric-travel">0</strong></div>
+            <div class="metric-tile"><span>Km pianificati</span><strong id="metric-km">0</strong></div>
+          </div>
+          <div class="charts-grid">
+            <section class="chart-box">
+              <h3>Stati giornalieri</h3>
+              <div id="status-chart" class="bar-chart"></div>
+            </section>
+            <section class="chart-box">
+              <h3>Puntualita mensile</h3>
+              <svg id="punctuality-chart" class="line-chart" viewBox="0 0 640 220" role="img" aria-label="Andamento puntualita mensile"></svg>
+            </section>
+          </div>
+          <div class="ai-insight-box">
+            <h3>Insight AI sui dati</h3>
+            <ul id="ai-stats-insight"></ul>
+          </div>
+        </section>
         <div class="panel archive-panel">
           <div class="panel-header">
             <div class="panel-title-block">
@@ -173,6 +210,31 @@
             <div id="tractors-list" class="entity-list">Caricamento motrici...</div>
           </section>
         </div>
+        <section class="panel warehouse-panel">
+          <div class="panel-header">
+            <div class="panel-title-block">
+              <div class="panel-title">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>
+                </svg>
+                <h2>Magazzino operativo</h2>
+              </div>
+              <p id="warehouse-summary" class="panel-subtitle">Caricamento dati disponibili...</p>
+            </div>
+            <button type="button" id="warehouse-refresh-button" class="btn-secondary">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>
+              </svg>
+              Aggiorna dati
+            </button>
+          </div>
+          <div id="warehouse-metrics" class="warehouse-metrics"></div>
+          <div id="warehouse-sections" class="warehouse-tabs" aria-label="Sezioni magazzino"></div>
+          <div class="warehouse-browser">
+            <div id="warehouse-list" class="warehouse-list">Caricamento dati...</div>
+            <article id="warehouse-detail" class="warehouse-detail muted">Seleziona un elemento.</article>
+          </div>
+        </section>
       </section>
       <section class="panel ai-panel">
         <div class="panel-header">
